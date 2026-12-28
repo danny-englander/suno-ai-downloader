@@ -1,0 +1,22 @@
+{
+  "name": "suno-m4a-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Download Suno songs from a link directly as M4A - web app (React + Node)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11"
+  }
+}

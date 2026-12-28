@@ -1,0 +1,248 @@
+:root {
+  --bg: #0b0b14;
+  --bg2: #12121f;
+  --card: #181826;
+  --line: #2a2a3d;
+  --text: #e9e9f2;
+  --muted: #9a9ab0;
+  --brand: #7c5cff;
+  --brand2: #b14cff;
+  --ok: #2fd07d;
+  --err: #ff5d6c;
+  --warn: #ffcf5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+    Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(
+      1200px 600px at 20% -10%,
+      rgba(124, 92, 255, 0.25),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 100% 0%,
+      rgba(177, 76, 255, 0.18),
+      transparent 55%
+    ),
+    var(--bg);
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 100vh;
+}
+
+.hero {
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  color: white;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 42px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.grad {
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 14px auto 0;
+  max-width: 520px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card), var(--bg2));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0e0e18;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 12px;
+  color: var(--muted);
+  background: #0e0e18;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s, border 0.15s;
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--brand);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s, opacity 0.15s, background 0.15s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  color: white;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  flex: 1 1 auto;
+}
+
+.btn.ghost {
+  color: var(--text);
+  background: #0e0e18;
+  border: 1px solid var(--line);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: #0e0e18;
+}
+
+.status.done {
+  border-color: rgba(47, 208, 125, 0.5);
+  color: var(--ok);
+}
+
+.status.error {
+  border-color: rgba(255, 93, 108, 0.5);
+  color: var(--err);
+}
+
+.status.resolving,
+.status.downloading {
+  color: var(--text);
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #1c1c2c;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--brand2));
+  transition: width 0.3s ease;
+}
+
+.status-msg {
+  color: inherit;
+}
+
+.tips {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tips code {
+  background: #0e0e18;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: auto;
+}
