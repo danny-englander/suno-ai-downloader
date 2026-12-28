@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 const EXAMPLES = [
   "https://suno.com/song/549d3d4b-3d9b-4c1a-9f1e-1e2e3e4e5e6e",
@@ -17,6 +17,7 @@ export default function App() {
   const [status, setStatus] = useState("idle"); // idle | resolving | downloading | done | error
   const [message, setMessage] = useState("");
   const [progress, setProgress] = useState(0);
+  const downloadingRef = useRef(false);
 
   async function handleInfo() {
     if (!url.trim()) {
@@ -47,11 +48,13 @@ export default function App() {
   }
 
   async function handleDownload() {
+    if (downloadingRef.current) return;
     if (!url.trim()) {
       setStatus("error");
       setMessage("Veuillez coller un lien Suno.");
       return;
     }
+    downloadingRef.current = true;
     setStatus("downloading");
     setMessage("Téléchargement et déchiffrement en cours…");
     setProgress(10);
@@ -96,6 +99,8 @@ export default function App() {
     } catch (err) {
       setStatus("error");
       setMessage(err.message || "Une erreur est survenue.");
+    } finally {
+      downloadingRef.current = false;
     }
   }
 

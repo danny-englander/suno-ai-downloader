@@ -40,18 +40,44 @@
     const nearBottom = links
       .filter((a) => {
         const r = a.getBoundingClientRect();
-        return r.height > 0 && r.bottom > window.innerHeight - 160;
+        return r.height > 0 && r.bottom > window.innerHeight - 180;
       })
       .map((a) => extractFromUrl(a.href))
       .find(Boolean);
     if (nearBottom) return nearBottom;
 
-    // 4. Audio element src if it contains a UUID
+    // 4. MediaSession artwork URL often contains the clip UUID
+    const artwork = navigator.mediaSession?.metadata?.artwork || [];
+    for (const art of artwork) {
+      const m = UUID_RE.exec(art?.src || "");
+      if (m) return `https://suno.com/song/${m[0].toLowerCase()}`;
+    }
+
+    // 5. Audio element src if it contains a UUID
     const audio = document.querySelector("audio");
     if (audio && audio.src) {
       const m = UUID_RE.exec(audio.src);
       if (m) return `https://suno.com/song/${m[0].toLowerCase()}`;
     }
+
+    // 6. Most recent audio/clip request seen in Performance API
+    try {
+      const entries = performance.getEntriesByType("resource");
+      for (let i = entries.length - 1; i >= 0; i--) {
+        const name = entries[i].name || "";
+        if (
+          name.includes("/clip/") ||
+          name.includes("cdn1.suno.ai/") ||
+          name.includes("cdn2.suno.ai/") ||
+          name.includes(".m4a") ||
+          name.includes(".mp3") ||
+          name.includes(".webm")
+        ) {
+          const m = UUID_RE.exec(name);
+          if (m) return `https://suno.com/song/${m[0].toLowerCase()}`;
+        }
+      }
+    } catch {}
 
     return null;
   }
