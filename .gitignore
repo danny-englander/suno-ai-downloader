@@ -3,3 +3,9 @@
 songs/
 songs.csv
 song-row.html
+
+# Node / Vite
+node_modules/
+dist/
+*.log
+.env
