@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Suno M4A Downloader",
+  "version": "1.0.0",
+  "description": "Ajoute les boutons Télécharger et Télécharger sur le Web sur Suno.com — Projet by Arsene gab.",
+  "permissions": ["downloads"],
+  "host_permissions": [
+    "https://suno.com/*",
+    "https://suno-m4a-downloader.vercel.app/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://suno.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

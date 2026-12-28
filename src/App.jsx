@@ -6,7 +6,13 @@ const EXAMPLES = [
 ];
 
 export default function App() {
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get("url") || "";
+    } catch {
+      return "";
+    }
+  });
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState("idle"); // idle | resolving | downloading | done | error
   const [message, setMessage] = useState("");
