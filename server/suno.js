@@ -102,7 +102,28 @@ export function decryptClip(clip, enc, rights) {
 
   const contentKey = unwrap(rights.key);
   const contentIv = unwrap(rights.iv);
-  const decipher = createDecipheriv("aes-256-ctr", contentKey, contentIv);
+
+  const ctrAlgo =
+    contentKey.length === 16
+      ? "aes-128-ctr"
+      : contentKey.length === 24
+        ? "aes-192-ctr"
+        : contentKey.length === 32
+          ? "aes-256-ctr"
+          : null;
+  if (!ctrAlgo) {
+    throw new Error(
+      `Unsupported content key length: ${contentKey.length} bytes`
+    );
+  }
+  const iv =
+    contentIv.length === 16
+      ? contentIv
+      : contentIv.length < 16
+        ? Buffer.concat([contentIv, Buffer.alloc(16 - contentIv.length)])
+        : contentIv.subarray(0, 16);
+
+  const decipher = createDecipheriv(ctrAlgo, contentKey, iv);
   return Buffer.concat([decipher.update(enc), decipher.final()]);
 }
 
@@ -166,5 +187,5 @@ export async function downloadTrack(link) {
     throw new Error("Decryption failed - keys expire fast, please try again");
   }
 
-  return { title, format, buffer };
+  return { title, format, buffer: plain };
 }
