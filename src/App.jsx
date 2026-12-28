@@ -177,14 +177,14 @@ export default function App() {
 
         <ul className="tips">
           <li>Formats acceptés : <code>/song/uuid</code> et <code>/s/code</code></li>
+          <li>Téléchargements illimités, sans compte ni limite côté application.</li>
           <li>Le traitement se fait côté serveur (Node.js) puis est déchiffré.</li>
           <li>Aucune donnée n'est stockée : le fichier est généré à la volée.</li>
         </ul>
       </main>
 
       <footer className="foot">
-        Projet open-source · ne stocke aucune chanson · respectez les droits
-        d'auteur.
+        Projet by Arsene gab.
       </footer>
     </div>
   );
